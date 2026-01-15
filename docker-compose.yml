@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: mysite-web
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app   # Synchronise le code pour rechargement automatique
+      - ./db.sqlite3:/app/db.sqlite3 
+    environment:
+      - PYTHONUNBUFFERED=1
